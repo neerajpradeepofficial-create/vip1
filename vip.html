@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyPeriodTracking Starter</title>
+<style>
+:root{--bg:#FFF8FA;--card:#fff;--ink:#4A1942;--mut:#5F5560;--line:#F8BBD0;--rose:#C2185B;--soft:#FCE9F0;--hd:#4A1942;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0e19;--card:#2a1626;--ink:#fbe3ee;--mut:#cdb5c4;--line:#5a2c52;--rose:#f06aa0;--soft:#3a1d35;--hd:#2a1226;--on:#1b0e19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b0e19;--card:#2a1626;--ink:#fbe3ee;--mut:#cdb5c4;--line:#5a2c52;--rose:#f06aa0;--soft:#3a1d35;--hd:#2a1226;--on:#1b0e19;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px;-webkit-text-size-adjust:100%}
+.hero{background:var(--hd);color:#fff;padding:22px 18px 26px;position:relative;overflow:hidden;border-radius:0 0 26px 26px}
+.hero:after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:#C2185B;opacity:.9}
+.hero small{display:block;color:#F8BBD0;font-weight:700;letter-spacing:.08em;font-size:11px;position:relative;z-index:1}
+.hero h1{margin:6px 0 2px;font-size:26px;position:relative;z-index:1}
+.hero p{margin:0;color:#FCE9F0;font-size:14px;position:relative;z-index:1}
+main{padding:16px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 10px}
+h3{font-size:14px;margin:0 0 8px;color:var(--rose)}
+label{display:block;font-size:12px;font-weight:700;color:var(--rose);margin:10px 0 4px;letter-spacing:.04em}
+input[type=text],input[type=date],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--rose);border-color:var(--rose)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:15px;background:var(--rose);color:#fff;margin-top:10px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--soft);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--rose)}
+.stat span{font-size:11px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--rose);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--rose);color:#fff;font-weight:700}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.day{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.day.has{background:var(--soft);border-color:var(--rose)}
+.day.on{background:var(--rose);color:#fff;border-color:var(--rose);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.dot{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:11px;padding:0;cursor:pointer}
+.dot.on{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.row b{font-size:15px}
+.cnt{font-size:12px;color:#fff;background:var(--rose);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hin{width:100%;font-weight:700;font-size:15px;border:0;border-bottom:1.5px dashed var(--line);border-radius:0;background:transparent;padding:4px 0}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--rose)}
+.note{font-size:12px;color:var(--mut);margin:8px 2px}
+.badge{display:inline-block;background:var(--soft);color:var(--rose);font-weight:700;font-size:12px;border-radius:999px;padding:6px 12px;margin-top:6px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:10px 4px;border-radius:12px;cursor:pointer}
+nav button.on{background:var(--soft);color:var(--rose)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--hd);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="hero"><small>MYPERIODTRACKING | STARTER</small><h1>My Monthly Pack</h1><p id="sub"></p></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+var KEY='pcs_v1';
+var CODES=['MPT-001','MPT-002','MPT-003'];/* Member IDs. Give each paying client her own ID on WhatsApp. Remove an ID from this list when she stops paying. Use capital letters. */
+var WA='971558861463';/* Type your WhatsApp number here with country code and no plus or spaces, for example 971500000000 */
+var HAB=['Drink enough water','Move 20 minutes','Sleep by 11 pm','Write in my journal','Eat regular meals','5 minutes of calm'];
+var MOODS=['Happy','Calm','Tired','Low','Stressed'];
+var PH=[['Menstrual','Days 1 to 5 (typical)',['Rest and gentle stretching','Light walks','Warm drinks and easy meals','Journal how you feel']],
+['Follicular','Days 6 to 13 (typical)',['Try a new workout','Set your goals for the month','Start a new routine','Plan social or creative time']],
+['Ovulation','Days 14 to 16 (typical)',['Higher-energy workout','Group class or walk with a friend','Take on a bigger task','Enjoy social time']],
+['Luteal','Days 17 to 28 (typical)',['Steady strength or yoga','Slow down when you need to','Protect your sleep routine','Plan quiet evenings']]];
+var TABS=[['home','Home'],['journal','Journal'],['habits','Habits'],['cycle','Cycle']];
+function def(){return {name:'',start:'',own:'',j:{},h:{},cs:'',cl:'',ca:{},cn:{},tab:'home',day:1};}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r),d=def();for(var k in o)d[k]=o[k];return d;}}catch(e){}return def();}
+var S=load(),armed=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function setP(p,v){var k=p.split('.'),o=S;for(var i=0;i<k.length-1;i++){o=o[k[i]]=o[k[i]]||{};}o[k[k.length-1]]=v;}
+function getP(p){return p.split('.').reduce(function(o,k){return o==null?o:o[k];},S);}
+function dateOf(d){if(!S.start)return '';var t=new Date(S.start+'T00:00:00');if(isNaN(t))return '';t.setDate(t.getDate()+d-1);return t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function hc(i){var n=0;for(var d=1;d<=30;d++)if(S.h[i+'-'+d])n++;return n;}
+function ticks(){var n=0;for(var i=0;i<7;i++)n+=hc(i);return n;}
+function jdays(){var n=0;for(var d=1;d<=30;d++){var e=S.j[d];if(e&&(e.felt||e.kind||e.mood||e.energy))n++;}return n;}
+function acts(){var n=0;for(var k in S.ca)if(S.ca[k])n++;return n;}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='show';setTimeout(function(){t.className='';},1800);}
+function hname(i){return i<6?HAB[i]:(S.own||'My own habit');}
+function summary(){
+ var L=['MyPeriodTracking update','Name: '+(S.name||'-'),'Start date: '+(S.start||'-'),'','Habit ticks: '+ticks()];
+ for(var i=0;i<7;i++){if(i<6||S.own)L.push('- '+hname(i)+': '+hc(i)+'/30');}
+ L.push('','Journal days written: '+jdays());
+ for(var d=30;d>=1;d--){var e=S.j[d];if(e&&(e.felt||e.mood)){L.push('Latest (day '+d+'): '+(e.mood||'-')+', energy '+(e.energy||'-')+(e.felt?', "'+e.felt+'"':''));break;}}
+ L.push('','Cycle activities ticked: '+acts());
+ return L.join('\n');
+}
+function head(){document.getElementById('sub').textContent=S.name?('Hello, '+S.name):'Write, tick and track at your own pace.';}
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-a="tab:'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('');}
+function vHome(){
+ return '<div class="card"><h2>My details</h2><label>NAME</label><input type="text" data-k="name" value="'+E(S.name)+'" placeholder="Type your name"><label>START DATE</label><input type="date" data-k="start" value="'+E(S.start)+'"><div class="note">Choose the day you joined. Journal dates fill in from it.</div></div>'+
+ '<div class="stats"><div class="stat"><b>'+ticks()+'</b><span>habit ticks</span></div><div class="stat"><b>'+jdays()+'</b><span>journal days</span></div><div class="stat"><b>'+acts()+'</b><span>activities done</span></div></div>'+
+ '<div class="card" style="margin-top:14px"><h2>Send my update to my coach</h2><div class="note" style="margin:0 0 4px">Opens WhatsApp with your summary ready to send.</div><button class="btn" data-a="wa">Send on WhatsApp</button><button class="btn alt" data-a="copy">Copy my summary</button></div>'+
+ '<div class="card"><h2>How to use</h2><div class="note" style="margin:0">Journal: pick a day and write a little. Habits: tap a circle when you finish a habit. Cycle: add your dates and tick activities. Everything saves on this phone automatically.</div><span class="badge">Certified Fitness Trainer</span></div>'+
+ '<button class="btn alt" data-a="reset">Start a new month (clear all)</button>'+
+ '<div class="note">General wellness support only. It is not medical advice, diagnosis or treatment.</div>';
+}
+function vJournal(){
+ var d=S.day,e=S.j[d]||{},h='<div class="days">';
+ for(var i=1;i<=30;i++){var x=S.j[i],has=x&&(x.felt||x.kind||x.mood||x.energy);h+='<button class="day'+(i===d?' on':(has?' has':''))+'" data-a="day:'+i+'">'+i+'</button>';}
+ h+='</div><div class="card"><h2>Day '+d+(dateOf(d)?' · '+dateOf(d):'')+'</h2><label>MOOD</label><div class="chips">';
+ MOODS.forEach(function(m){h+='<button class="chip'+(e.mood===m?' on':'')+'" data-a="mood:'+m+'">'+m+'</button>';});
+ h+='</div><label>ENERGY (1 LOW, 5 HIGH)</label><div class="chips">';
+ for(var n=1;n<=5;n++)h+='<button class="chip'+(e.energy==n?' on':'')+'" data-a="en:'+n+'">'+n+'</button>';
+ h+='</div><label>TODAY I FELT...</label><textarea data-k="j.'+d+'.felt" placeholder="Write a few words">'+E(e.felt||'').replace(/>/g,'&gt;')+'</textarea>'+
+ '<label>ONE KIND THING I DID FOR MYSELF</label><textarea data-k="j.'+d+'.kind" placeholder="Something small is fine">'+E(e.kind||'').replace(/>/g,'&gt;')+'</textarea></div>';
+ return h;
+}
+function vHabits(){
+ var h='';
+ for(var i=0;i<7;i++){
+  h+='<div class="card"><div class="row">'+(i<6?'<b>'+HAB[i]+'</b>':'<input class="hin" type="text" data-k="own" value="'+E(S.own)+'" placeholder="Type your own habit">')+'<span class="cnt">'+hc(i)+'/30</span></div><div class="grid">';
+  for(var d=1;d<=30;d++)h+='<button class="dot'+(S.h[i+'-'+d]?' on':'')+'" data-a="hab:'+i+':'+d+'">'+d+'</button>';
+  h+='</div></div>';
+ }
+ return h+'<div class="note">Tap a number to tick that day. Tap again to untick.</div>';
+}
+function vCycle(){
+ var h='<div class="card"><h2>My cycle this month</h2><label>CYCLE START DATE</label><input type="date" data-k="cs" value="'+E(S.cs)+'"><label>TYPICAL CYCLE LENGTH (DAYS)</label><input type="number" inputmode="numeric" data-k="cl" value="'+E(S.cl)+'" placeholder="For example 28"></div>';
+ PH.forEach(function(p,i){
+  h+='<div class="card"><h2>'+p[0]+'</h2><h3>'+p[1]+'</h3>';
+  p[2].forEach(function(a,k){var key='p'+i+'a'+k;h+='<label class="chk" style="margin:0;color:var(--ink);font-weight:400;letter-spacing:0"><input type="checkbox" data-k="ca.'+key+'"'+(S.ca[key]?' checked':'')+'>'+a+'</label>';});
+  h+='<label>MY NOTES</label><textarea data-k="cn.p'+i+'" placeholder="What I did and how I felt">'+E(S.cn['p'+i]||'').replace(/>/g,'&gt;')+'</textarea></div>';
+ });
+ return h+'<div class="note">Every cycle is different. Day ranges are typical guides only. Listen to your body and adjust your activity to how you feel.</div>';
+}
+function render(){
+ var v={home:vHome,journal:vJournal,habits:vHabits,cycle:vCycle}[S.tab]||vHome;
+ document.getElementById('app').innerHTML=v();nav();head();
+}
+document.addEventListener('input',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ setP(k,t.type==='checkbox'?t.checked:t.value);save();
+ if(k==='name')head();
+});
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;
+ var p=b.getAttribute('data-a').split(':'),a=p[0];
+ if(a==='wajoin'){try{window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi! I would like to join MyPeriodTracking and get my member ID.'),'_blank');}catch(x){toast('Could not open WhatsApp');}return;}
+ if(a==='unlock'){var v=(document.getElementById('code').value||'').trim().toUpperCase();if(CODES.indexOf(v)>-1){try{localStorage.setItem('pcs_ok',v);}catch(x){}render();}else toast('That ID is not correct');return;}
+ if(a==='tab'){S.tab=p[1];save();render();window.scrollTo(0,0);return;}
+ if(a==='day'){S.day=+p[1];save();render();return;}
+ if(a==='mood'||a==='en'){var d=S.day;S.j[d]=S.j[d]||{};var f=a==='mood'?'mood':'energy',v=a==='mood'?p[1]:+p[1];S.j[d][f]=(S.j[d][f]===v)?'':v;save();render();return;}
+ if(a==='hab'){var key=p[1]+'-'+p[2];if(S.h[key])delete S.h[key];else S.h[key]=true;save();render();return;}
+ if(a==='wa'){try{window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(summary()),'_blank');}catch(x){toast('Use Copy my summary instead');}return;}
+ if(a==='copy'){var s=summary();try{navigator.clipboard.writeText(s).then(function(){toast('Summary copied');},function(){toast('Copy not allowed here');});}catch(x){toast('Copy not allowed here');}return;}
+ if(a==='reset'){if(!armed){armed=true;b.textContent='Tap again to clear everything';setTimeout(function(){armed=false;render();},4000);return;}S=def();armed=false;save();render();toast('Cleared. New month ready');}
+});
+function gate(){
+ var ok=false;try{ok=CODES.indexOf(localStorage.getItem('pcs_ok'))>-1;}catch(e){}
+ if(ok){render();return;}
+ document.getElementById('app').innerHTML='<div class="card"><h2>Members only</h2><div class="note" style="margin:0 0 8px">Please type the member ID we sent you on WhatsApp after you joined.</div><input type="text" id="code" placeholder="Member ID, for example MPT-001" autocapitalize="characters"><button class="btn" data-a="unlock">Open my pack</button><button class="btn alt" data-a="wajoin">I do not have an ID. Message us on WhatsApp</button></div>';
+ document.getElementById('nav').innerHTML='';
+}
+gate();
+</script>
+</body>
+</html>
